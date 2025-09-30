@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Vendas de salgados MA</title>
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  max-width: 500px;
+  width: 100%;
+  animation: fadeIn 0.6s ease;
+  position: relative;
+}
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 1.8rem;
+}
+.produtos {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.card {
+  text-align: center;
+  flex: 1 1 45%;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.card:hover { 
+  transform: translateY(-7px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  background: #fff5e6;
+}
+/* Imagens uniformes, arredondadas e com sombra */
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin-bottom: 8px;
+  border-radius: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+label { font-weight:bold; margin-top:8px; display:block; color:#555; font-size:14px; }
+input[type="number"], input[type="text"] {
+  width:100%; padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:10px;
+  font-size:14px; text-align:center; transition:0.3s;
+}
+input:focus { border-color:#ff7e5f; box-shadow:0 0 8px rgba(255,126,95,0.5); outline:none; }
+.botoes { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+button {
+  flex:1 1 30%;
+  padding:12px; border:none; border-radius:12px; font-size:16px; cursor:pointer;
+  transition:0.4s; position:relative; color:white; font-weight:bold;
+  background: linear-gradient(45deg,#ff7e5f,#feb47b);
+  background-size: 200% 200%;
+  animation: gradientBG 4s ease infinite;
+}
+button:hover { transform: scale(1.07); }
+button.reset { background: linear-gradient(45deg,#6c757d,#495057); }
+button.whatsapp { background: linear-gradient(45deg,#25d366,#128c7e); }
+#resultado {
+  margin-top:25px; padding:20px; border-radius:12px; font-size:15px;
+  white-space: pre-line; display:none; animation: bounceIn 0.6s ease;
+  transition: all 0.4s ease; line-height:1.6; position:relative;
+}
+.ok { background:#d4edda; color:#155724; border:1px solid #c3e6cb; }
+.erro { background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; }
+.info { background:#fff3cd; color:#856404; border:1px solid #ffeeba; }
+.confete { position:absolute; width:10px; height:10px; top:0; border-radius:50%; z-index:10; animation:fall 3s linear forwards; }
+
+@media (max-width: 600px) {
+  .card { flex: 1 1 100%; }
+  .card img { width: 100px; height: 100px; }
+  button { flex: 1 1 100%; }
+}
+
+@keyframes fadeIn { from{opacity:0; transform:scale(0.95);} to{opacity:1; transform:scale(1);} }
+@keyframes bounceIn { 0%{transform:scale(0.8); opacity:0;} 50%{transform:scale(1.05); opacity:1;} 70%{transform:scale(0.95);} 100%{transform:scale(1);} }
+@keyframes fall { 0%{top:-10px; opacity:1;} 100%{top:120%; opacity:0;} }
+@keyframes gradientBG {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🥟 Vendas de salgados MA</h1>
+
+  <div class="produtos">
+    <div class="card">
+      <img src="https://media.istockphoto.com/id/477576180/pt/foto/coxinha-tradicional-do-brasil.jpg?s=612x612&w=0&k=20&c=CFNEdmB9IK9u9qNGik_DFP3h0EyDizAgbqlv78AGflk=" alt="Coxinha">
+      <label>Preço Coxinha (R$):</label>
+      <input type="number" id="precoCoxinha" min="0" step="0.01">
+      <label>Qtd:</label>
+      <input type="number" id="qtdCoxinha" min="0">
+    </div>
+    <div class="card">
+      <img src="https://media.istockphoto.com/id/1475705908/pt/foto/chicken-fried-pastry-brazilian-street-food-pastel.jpg?s=612x612&w=0&k=20&c=99wJiPvl9A2EYX5WO5K6qoo5NLYa3MoGJjGXT5iJuls=" alt="Pastel">
+      <label>Preço Pastel (R$):</label>
+      <input type="number" id="precoPastel" min="0" step="0.01">
+      <label>Qtd:</label>
+      <input type="number" id="qtdPastel" min="0">
+    </div>
+  </div>
+
+  <label for="dinheiro">💵 Seu dinheiro (R$):</label>
+  <input type="number" id="dinheiro" min="0" step="0.01">
+
+  <label for="numeroWhats">📱 Número do WhatsApp (com código do país):</label>
+  <input type="text" id="numeroWhats" value="+55" placeholder="Ex: +5548996524566">
+
+  <div class="botoes">
+    <button class="calc" onclick="calcularCompra()">Calcular</button>
+    <button class="reset" onclick="resetar()">Resetar</button>
+    <button class="whatsapp" onclick="contagemWhatsApp()">Enviar no WhatsApp</button>
+  </div>
+
+  <div id="resultado"></div>
+</div>
+
+<audio id="dingSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+<script>
+let ultimaMensagem = "";
+
+function criarConfete() {
+  const container = document.querySelector('.container');
+  for(let i=0;i<50;i++){
+    const conf = document.createElement('div');
+    conf.classList.add('confete');
+    conf.style.left = Math.random()*100 + '%';
+    conf.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+    conf.style.width = conf.style.height = Math.random()*8+5 + 'px';
+    conf.style.animationDuration = (2+Math.random()*1.5)+'s';
+    container.appendChild(conf);
+    setTimeout(()=>{ conf.remove(); }, 3000);
+  }
+}
+
+function calcularCompra() {
+  const dinheiro = parseFloat(document.getElementById('dinheiro').value);
+  const precoCoxinha = parseFloat(document.getElementById('precoCoxinha').value);
+  const precoPastel = parseFloat(document.getElementById('precoPastel').value);
+  const qtdCoxinha = parseInt(document.getElementById('qtdCoxinha').value);
+  const qtdPastel = parseInt(document.getElementById('qtdPastel').value);
+  const resultadoDiv = document.getElementById('resultado');
+  resultadoDiv.style.display="block"; resultadoDiv.innerText=""; resultadoDiv.className="";
+
+  if(isNaN(dinheiro)||isNaN(precoCoxinha)||isNaN(precoPastel)||isNaN(qtdCoxinha)||isNaN(qtdPastel)){
+    resultadoDiv.className="info"; ultimaMensagem="⚠️ Preencha todos os campos corretamente."; resultadoDiv.innerText=ultimaMensagem; return;
+  }
+
+  const totalCompra = (precoCoxinha*qtdCoxinha)+(precoPastel*qtdPastel);
+  let mensagem = `🧾 Nota da compra\n------------------\nCoxinha: ${qtdCoxinha} x R$ ${precoCoxinha.toFixed(2)}\nPastel: ${qtdPastel} x R$ ${precoPastel.toFixed(2)}\n💰 Total: R$ ${totalCompra.toFixed(2)}\n👜 Dinheiro: R$ ${dinheiro.toFixed(2)}\n\n`;
+
+  if(dinheiro>=totalCompra){
+    let troco=dinheiro-totalCompra;
+    resultadoDiv.className="ok";
+    mensagem += `✅ Compra aprovada!\n💵 Troco: R$ ${troco.toFixed(2)} 🎉`;
+    criarConfete();
+    document.getElementById('dingSound').play();
+  } else {
+    resultadoDiv.className="erro";
+    mensagem += `❌ Dinheiro insuficiente.\n\n`;
+    let sugestoes=[];
+    if(dinheiro>=precoCoxinha) sugestoes.push(`👉 Até ${Math.floor(dinheiro/precoCoxinha)} coxinha(s)`);
+    if(dinheiro>=precoPastel) sugestoes.push(`👉 Até ${Math.floor(dinheiro/precoPastel)} pastel(is)`);
+    if(dinheiro>=precoCoxinha+precoPastel){
+      let maxCox=Math.floor(dinheiro/precoCoxinha);
+      let resto=dinheiro-(maxCox*precoCoxinha);
+      let maxPast=Math.floor(resto/precoPastel);
+      sugestoes.push(`👉 Combinação: ${maxCox} coxinha(s) + ${maxPast} pastel(is)`);
+    }
+    mensagem += sugestoes.length>0 ? "Sugestões:\n"+sugestoes.join("\n") : "🚫 Não dá para comprar nada.";
+  }
+  ultimaMensagem=mensagem;
+  resultadoDiv.innerText=mensagem;
+}
+
+function resetar() {
+  document.querySelectorAll("input").forEach(i=>i.value="");
+  document.getElementById('numeroWhats').value="+55";
+  document.getElementById('resultado').style.display="none";
+  ultimaMensagem="";
+}
+
+function contagemWhatsApp(){
+  if(!ultimaMensagem){ alert("⚠️ Primeiro faça um cálculo antes de compartilhar."); return; }
+  const numero=document.getElementById("numeroWhats").value.trim();
+  if(!numero||!/^\+\d{10,15}$/.test(numero)){ alert("⚠️ Digite um número válido com código do país."); return; }
+  let contador=3;
+  const resultadoDiv=document.getElementById('resultado');
+  const intervalo=setInterval(()=>{
+    resultadoDiv.innerText=`⏳ Enviando para WhatsApp em ${contador}...`; contador--;
+    if(contador<0){
+      clearInterval(intervalo);
+      const texto=encodeURIComponent(ultimaMensagem);
+      const numeroFormatado=numero.replace("+","");
+      window.open(`https://wa.me/${numeroFormatado}?text=${texto}`,"_blank");
+      resultadoDiv.innerText=ultimaMensagem;
+    }
+  },1000);
+}
+</script>
+</body>
+</html>
